@@ -4277,8 +4277,29 @@ def indicadores(request: Request, rango: str = "semana"):
         """
     )
     caja = cur.fetchone()
+    cur.execute(
+        """
+        SELECT IFNULL(SUM(total - IFNULL(impuesto_total, 0)), 0)
+        FROM facturas
+        WHERE estado = 'emitida' AND date(fecha) >= date(?) AND date(fecha) <= date(?)
+        """,
+        (inicio, fin),
+    )
+    vendido_sin_itbis = float(cur.fetchone()[0] or 0)
+    cur.execute(
+        """
+        SELECT IFNULL(SUM(d.cantidad * IFNULL(p.precio_base, 0)), 0)
+        FROM factura_detalle d
+        JOIN facturas f ON f.id = d.factura_id
+        LEFT JOIN productos p ON p.id = d.producto_id
+        WHERE f.estado = 'emitida' AND date(f.fecha) >= date(?) AND date(f.fecha) <= date(?)
+        """,
+        (inicio, fin),
+    )
+    costo_vendido = float(cur.fetchone()[0] or 0)
     conn.close()
     _rows, costo, valor_venta = base.get_inventory_valuation()
+    ganancia_neta = round(vendido_sin_itbis - costo_vendido, 2)
     return {
         "rango": rango,
         "etiqueta": etiqueta,
@@ -4297,8 +4318,9 @@ def indicadores(request: Request, rango: str = "semana"):
         "devoluciones": int(dev_n or 0),
         "devoluciones_total": float(dev_total or 0),
         "anuladas": anuladas,
-        "valor_costo": costo,
-        "valor_venta": valor_venta,
+        "valor_costo": round(float(costo or 0), 2),
+        "valor_venta": round(float(valor_venta or 0), 2),
+        "ganancia_neta": ganancia_neta,
         "caja": None if not caja else {
             "nombre": caja[0], "usuario": caja[1], "fondo": caja[2], "apertura": caja[3],
         },
@@ -8634,6 +8656,7 @@ async function cargarIndicadores(){
           <h3>Inventario</h3>
           <div><span>Valor al costo</span><b>${money(d.valor_costo)}</b></div>
           <div><span>Valor a precio de venta</span><b>${money(d.valor_venta)}</b></div>
+          <div><span>Ganancia neta</span><b class="${Number(d.ganancia_neta) < 0 ? "neg" : ""}">${money(d.ganancia_neta)}</b></div>
         </div>
       </div>
     </div>

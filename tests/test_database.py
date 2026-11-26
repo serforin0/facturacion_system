@@ -62,6 +62,26 @@ def test_el_ncf_avanza_y_se_detiene_al_llegar_al_tope(base):
     assert base.tomar_siguiente_ncf("tipo_que_no_existe") is None
 
 
+def test_la_valorizacion_ignora_el_stock_que_no_se_compro(base):
+    conn = base.get_connection()
+    cur = conn.cursor()
+    insertar_producto(cur, "FAN-1", "Hookah suelto", stock=99995, precio=500)
+    real = insertar_producto(cur, "REA-1", "Ron comprado", stock=0, precio=200)
+    cur.execute("UPDATE productos SET precio_base=? WHERE id=?", (80, real))
+    conn.commit()
+    conn.close()
+    proveedor = base.crear_proveedor("Bodega", "", "")
+    base.registrar_compra(proveedor, real, 4, 80, "Principal", "admin", "factura")
+    filas, costo, venta = base.get_inventory_valuation()
+    nombres = [fila[0] for fila in filas]
+    assert "Hookah suelto" not in nombres
+    assert "Ron comprado" in nombres
+    assert costo == 320
+    assert venta == 800
+    categorias = dict(base.get_inventory_valuation_by_category())
+    assert sum(categorias.values()) == 320
+
+
 def test_la_compra_sube_el_stock_y_deja_el_asiento(base):
     conn = base.get_connection()
     cur = conn.cursor()

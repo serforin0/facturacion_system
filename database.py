@@ -2540,6 +2540,10 @@ class Database:
             FROM productos p
             LEFT JOIN categorias c ON p.categoria_id = c.id
             WHERE p.activo = 1 AND p.stock > 0
+              AND EXISTS (
+                  SELECT 1 FROM compra_detalle cd
+                  WHERE cd.producto_id = p.id AND IFNULL(cd.cantidad, 0) > 0
+              )
             ORDER BY c.nombre, p.nombre
         """
         
@@ -2547,8 +2551,8 @@ class Database:
         rows = cursor.fetchall()
         
         # Calcular los grandes totales
-        total_costo = sum(row[5] for row in rows if row[5] is not None)
-        total_venta = sum(row[6] for row in rows if row[6] is not None)
+        total_costo = round(sum(row[5] for row in rows if row[5] is not None), 2)
+        total_venta = round(sum(row[6] for row in rows if row[6] is not None), 2)
         
         conn.close()
         
@@ -2599,6 +2603,10 @@ class Database:
             FROM productos p
             LEFT JOIN categorias c ON p.categoria_id = c.id
             WHERE p.activo = 1
+              AND EXISTS (
+                  SELECT 1 FROM compra_detalle cd
+                  WHERE cd.producto_id = p.id AND IFNULL(cd.cantidad, 0) > 0
+              )
             {stock_cond}
             ORDER BY p.nombre
         """
@@ -2699,6 +2707,10 @@ class Database:
             FROM productos p
             LEFT JOIN categorias c ON p.categoria_id = c.id
             WHERE p.activo = 1 AND p.stock > 0
+              AND EXISTS (
+                  SELECT 1 FROM compra_detalle cd
+                  WHERE cd.producto_id = p.id AND IFNULL(cd.cantidad, 0) > 0
+              )
             GROUP BY c.nombre
             HAVING SUM(p.stock * p.precio_base) > 0
         """
