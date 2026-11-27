@@ -4288,7 +4288,16 @@ def indicadores(request: Request, rango: str = "semana"):
     vendido_sin_itbis = float(cur.fetchone()[0] or 0)
     cur.execute(
         """
-        SELECT IFNULL(SUM(d.cantidad * IFNULL(p.precio_base, 0)), 0)
+        SELECT IFNULL(SUM(
+            CASE
+                WHEN p.id IS NOT NULL AND (
+                    lower(trim(d.descripcion)) = lower(trim(p.nombre))
+                    OR lower(trim(d.descripcion)) LIKE lower(trim(p.nombre)) || ' · %'
+                )
+                THEN d.cantidad * IFNULL(p.precio_base, 0)
+                ELSE 0
+            END
+        ), 0)
         FROM factura_detalle d
         JOIN facturas f ON f.id = d.factura_id
         LEFT JOIN productos p ON p.id = d.producto_id
