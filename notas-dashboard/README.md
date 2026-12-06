@@ -32,6 +32,18 @@ Ejemplo: 80 en el examen de MT = 16 puntos. Nota final = MT + FL (sobre 100).
 La lógica está en `src/lib/grading.ts` (cálculos) y `src/lib/store.ts` (persistencia, importación/exportación);
 sus pruebas están junto a cada archivo (`*.test.ts`).
 
+## Versión en Excel
+
+`excel/notas-calificaciones.xlsx` aplica las mismas reglas con fórmulas de Excel, sin macros:
+
+- **Resumen**: promedios y aprobados de cada clase, con enlace a su hoja.
+- **Clase A / B / C**: una hoja por grupo. Tiene hasta 40 estudiantes y 12 semanas por mitad. El número de semanas
+  de MT y FL se cambia en `C2` y `C3`; las semanas que sobran se ven en gris y no cuentan. Las celdas blancas se
+  llenan a mano (con validación de 0 a 100) y el resto se calcula solo.
+- **Configuración**: pesos y nota de aprobación (editables), más instrucciones.
+
+Para regenerarlo: `pip install openpyxl && python3 excel/generar_excel.py`.
+
 ## Funciones
 
 - Varias clases/grupos, cada uno con su número de semanas para MT y FL (1-30).
