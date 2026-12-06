@@ -36,13 +36,17 @@ sus pruebas están junto a cada archivo (`*.test.ts`).
 
 `excel/notas-calificaciones.xlsx` aplica las mismas reglas con fórmulas de Excel, sin macros:
 
-- **Resumen**: promedios y aprobados de cada clase, con enlace a su hoja.
-- **Clase A / B / C**: una hoja por grupo. Tiene hasta 40 estudiantes y 12 semanas por mitad. El número de semanas
-  de MT y FL se cambia en `C2` y `C3`; las semanas que sobran se ven en gris y no cuentan. Las celdas blancas se
-  llenan a mano (con validación de 0 a 100) y el resto se calcula solo.
+- **Secciones**: una fila por sección. Ahí se editan el código (p. ej. `LM68-001`), los días, el horario, la materia,
+  el cupo (nº de estudiantes) y las semanas de MT y FL. A la derecha se ven los resultados de cada sección
+  (inscritos, promedios, aprobados) y un enlace a su hoja. Los códigos repetidos se rechazan.
+- **Una hoja por sección** (`LM68-001`, `MJ68-001`, …): muestra tantas filas numeradas como el cupo, listas para llenar.
+  Si se inscribe alguien más, se sube el cupo en «Secciones» y aparecen más filas, sin insertar nada. Las filas
+  después del cupo se ven en gris y un nombre escrito ahí se marca en rojo. Las semanas que sobran también se ven en
+  gris y no cuentan. Las celdas blancas se llenan a mano (con validación de 0 a 100) y el resto se calcula solo.
 - **Configuración**: pesos y nota de aprobación (editables), más instrucciones.
 
-Para regenerarlo: `pip install openpyxl && python3 excel/generar_excel.py`.
+Para regenerarlo: `pip install openpyxl && python3 excel/generar_excel.py [--secciones 8] [--capacidad 60]`.
+`--secciones` es la cantidad de hojas de sección y `--capacidad` el cupo máximo (filas preparadas) por sección.
 
 ## Funciones
 

@@ -1,10 +1,10 @@
 """Genera notas-calificaciones.xlsx: la versión en Excel del panel de notas.
 
-Uso:  python3 generar_excel.py [salida.xlsx]
+Uso:  python3 generar_excel.py [salida.xlsx] [--secciones 8] [--capacidad 60]
 Requiere: openpyxl
 """
 
-import sys
+import argparse
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -15,10 +15,9 @@ from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.worksheet.datavalidation import DataValidation
 
 MAX_WEEKS = 12
-MAX_STUDENTS = 40
 FIRST_ROW = 8
-LAST_ROW = FIRST_ROW + MAX_STUDENTS - 1
 CONFIG = "Configuración"
+SECTIONS = "Secciones"
 
 # Pesos: (nombre definido, etiqueta, peso)
 MT_WEIGHTS = [
@@ -35,8 +34,10 @@ FL_WEIGHTS = [
     ("FL_ORAL", "Examen Oral", 20),
 ]
 SHORT = {"Participación": "Part.", "Tarea": "Tarea", "Examen": "Examen", "Composición": "Comp.", "Examen Oral": "Oral"}
+MT_MAX = "SUM(MT_PART,MT_TAREA,MT_EXAMEN,MT_COMP)"
+FL_MAX = "SUM(FL_PART,FL_TAREA,FL_EXAMEN,FL_COMP,FL_ORAL)"
 
-# Columnas de una hoja de clase
+# Columnas de una hoja de sección
 C_NUM, C_NAME = 1, 2
 MT_W0 = 3                                  # semanas MT: C..N
 MT_C0 = MT_W0 + MAX_WEEKS                  # O: Part, P: Tarea, Q: Examen, R: Comp
@@ -47,29 +48,44 @@ FL_TOTAL = FL_C0 + len(FL_WEIGHTS)         # AK
 C_FINAL = FL_TOTAL + 1                     # AL
 C_STATE = C_FINAL + 1                      # AM
 WEEKS_MT_CELL = "$C$2"
-WEEKS_FL_CELL = "$C$3"
+WEEKS_FL_CELL = "$D$2"
+CUPO_CELL = "$C$3"
 INDEX_ROW = 4
+
+# Columnas de la hoja «Secciones»
+S_FIRST_ROW = 5
+S_CODE, S_DAYS, S_TIME, S_SUBJECT, S_CUPO, S_WMT, S_WFL = range(2, 9)          # B..H (editables)
+S_ENROLLED, S_AVG_MT, S_AVG_FL, S_AVG_FINAL, S_PASSED, S_PCT, S_BEST, S_LINK = range(9, 17)  # I..P
+
+# Secciones de ejemplo: (código, días, horario, materia/nivel, cupo, semanas MT, semanas FL)
+DEFAULT_SECTIONS = [
+    ("LM68-001", "Lun - Mié", "6:00 - 8:00 PM", "Inglés I", 25, 4, 4),
+    ("MJ68-001", "Mar - Jue", "6:00 - 8:00 PM", "Inglés I", 25, 8, 8),
+    ("LM810-001", "Lun - Mié", "8:00 - 10:00 PM", "Inglés II", 25, 8, 8),
+    ("MJ810-001", "Mar - Jue", "8:00 - 10:00 PM", "Inglés II", 25, 8, 8),
+    ("S812-001", "Sáb", "8:00 AM - 12:00 PM", "Inglés III", 25, 8, 8),
+    ("V68-001", "Vie", "6:00 - 8:00 PM", "Conversación", 25, 8, 8),
+]
 
 # Estilo
 INDIGO, MT_BLUE, FL_PURPLE = "4F46E5", "0EA5E9", "8B5CF6"
 fill = lambda hex_: PatternFill("solid", start_color=hex_, end_color=hex_)
-F_TITLE = Font(name="Calibri", size=18, bold=True, color="1C2233")
-F_HEAD = Font(name="Calibri", size=10, bold=True, color="1C2233")
-F_WHITE = Font(name="Calibri", size=11, bold=True, color="FFFFFF")
-F_MUTED = Font(name="Calibri", size=9, color="6B7386")
-F_BOLD = Font(name="Calibri", size=11, bold=True)
+font = lambda **kw: Font(name="Calibri", **kw)
+F_TITLE = font(size=18, bold=True, color="1C2233")
+F_HEAD = font(size=10, bold=True, color="1C2233")
+F_WHITE = font(size=11, bold=True, color="FFFFFF")
+F_MUTED = font(size=9, color="6B7386")
+F_BOLD = font(size=11, bold=True)
 CENTER = Alignment(horizontal="center", vertical="center", wrap_text=True)
 LEFT = Alignment(horizontal="left", vertical="center")
 thin = Side(style="thin", color="E4E7EE")
 BORDER = Border(left=thin, right=thin, top=thin, bottom=thin)
 FILL_MT, FILL_MT_SOFT = fill(MT_BLUE), fill("E6F6FD")
 FILL_FL, FILL_FL_SOFT = fill(FL_PURPLE), fill("F3EEFE")
-FILL_HEAD, FILL_CALC, FILL_INPUT = fill("F5F6FA"), fill("EEF0FF"), fill("FFFFFF")
+FILL_HEAD, FILL_CALC = fill("F5F6FA"), fill("EEF0FF")
 FILL_OFF = fill("E5E7EB")
-
-
-def name_ref(r):
-    return f"${col(C_NAME)}{r}"
+FILL_UNUSED = fill("F1F2F5")
+FILL_BAD, FONT_BAD = fill("FEE2E2"), font(color="DC2626", bold=True)
 
 
 def style_range(ws, ref, **kw):
@@ -81,20 +97,15 @@ def style_range(ws, ref, **kw):
 
 def merge(ws, ref, value, **kw):
     ws.merge_cells(ref)
-    first = ws[ref.split(":")[0]]
-    first.value = value
+    ws[ref.split(":")[0]].value = value
     style_range(ws, ref, **kw)
 
 
-def build_config(wb):
+def build_config(wb, capacity):
     ws = wb.create_sheet(CONFIG)
     ws.sheet_view.showGridLines = False
-    ws.column_dimensions["A"].width = 3
-    ws.column_dimensions["B"].width = 26
-    ws.column_dimensions["C"].width = 12
-    ws.column_dimensions["D"].width = 3
-    ws.column_dimensions["E"].width = 26
-    ws.column_dimensions["F"].width = 12
+    for c, w in zip("ABCDEF", (3, 26, 12, 3, 26, 12)):
+        ws.column_dimensions[c].width = w
     ws["B1"] = "Configuración y reglas"
     ws["B1"].font = F_TITLE
 
@@ -105,22 +116,19 @@ def build_config(wb):
         style_range(ws, f"{lc}{top + 1}:{vc}{top + 1}", font=F_HEAD, fill=FILL_HEAD, border=BORDER)
         for i, (nm, label, w) in enumerate(weights):
             r = top + 2 + i
-            ws[f"{lc}{r}"] = label
-            ws[f"{vc}{r}"] = w
+            ws[f"{lc}{r}"], ws[f"{vc}{r}"] = label, w
             ws[f"{vc}{r}"].alignment = CENTER
             style_range(ws, f"{lc}{r}:{vc}{r}", border=BORDER)
             wb.defined_names[nm] = DefinedName(nm, attr_text=f"'{CONFIG}'!${vc}${r}")
         r = top + 2 + len(weights)
-        ws[f"{lc}{r}"] = "Total"
-        ws[f"{vc}{r}"] = f"=SUM({vc}{top + 2}:{vc}{r - 1})"
+        ws[f"{lc}{r}"], ws[f"{vc}{r}"] = "Total", f"=SUM({vc}{top + 2}:{vc}{r - 1})"
         style_range(ws, f"{lc}{r}:{vc}{r}", font=F_BOLD, border=BORDER, fill=FILL_HEAD)
         ws[f"{vc}{r}"].alignment = CENTER
 
     table(3, 2, "Mitad de ciclo (MT)", MT_WEIGHTS, FILL_MT)
     table(3, 5, "Segunda mitad (FL)", FL_WEIGHTS, FILL_FL)
 
-    ws["B12"] = "Nota mínima para aprobar"
-    ws["C12"] = 70
+    ws["B12"], ws["C12"] = "Nota mínima para aprobar", 70
     ws["C12"].alignment = CENTER
     style_range(ws, "B12:C12", border=BORDER, font=F_BOLD)
     wb.defined_names["NOTA_APROB"] = DefinedName("NOTA_APROB", attr_text=f"'{CONFIG}'!$C$12")
@@ -129,30 +137,34 @@ def build_config(wb):
         "Cómo se calcula",
         "• Cada componente se registra sobre 100 y vale  nota / 100 × peso.  Ej.: 80 en el examen de MT = 80/100 × 20 = 16 pts.",
         "• La Participación de cada mitad es el promedio de las notas semanales (0-100) de esa mitad.",
-        "   Solo cuentan las semanas dentro del número configurado en la hoja de la clase; las semanas vacías no cuentan.",
+        "   Solo cuentan las semanas dentro del número configurado para la sección; las semanas vacías no cuentan.",
         "• Un componente sin nota aporta 0 puntos.  Nota final = Total MT (/40) + Total FL (/60).",
         "",
         "Cómo usar",
-        "• Cada hoja «Clase …» es un grupo. Escribe el nombre de la clase en la celda B1 y el número de semanas de MT y FL en C2 y C3 (1-12).",
-        "• Escribe los estudiantes en la columna B y las notas en las celdas blancas. Las celdas lilas y de color se calculan solas.",
+        "• En la hoja «Secciones» defines cada sección: código, días, horario, materia, cupo y semanas de MT y FL.",
+        "  Cada sección tiene su propia pestaña; el enlace «Abrir →» te lleva a ella.",
+        "• Cupo = número de estudiantes. La hoja de la sección muestra esa cantidad de filas numeradas listas para llenar;",
+        f"  si se inscribe alguien más, sube el cupo (máximo {capacity}) y aparecen más filas. No hay que insertar filas ni columnas.",
+        "• Escribe los estudiantes en la columna B y las notas en las celdas blancas. Las celdas de color se calculan solas.",
+        "• Si cambias un código, puedes renombrar también la pestaña (clic derecho → Cambiar nombre); las fórmulas se actualizan solas.",
         "• Las columnas de semanas se pueden contraer con los botones [–] de arriba para ver solo los componentes.",
-        "• Para otra clase: clic derecho en la pestaña de una clase → Mover o copiar → Crear una copia. "
-        "Luego, en «Resumen», copia una fila y cambia el nombre de la hoja en sus fórmulas.",
         "• Los pesos y la nota de aprobación se pueden cambiar en esta hoja; todo se recalcula.",
     ]
     for i, text in enumerate(notes):
         c = ws[f"B{14 + i}"]
         c.value = text
         if text in ("Cómo se calcula", "Cómo usar"):
-            c.font = Font(name="Calibri", size=12, bold=True, color=INDIGO)
+            c.font = font(size=12, bold=True, color=INDIGO)
 
 
-def build_class(wb, title, class_name, weeks_mt, weeks_fl, students=()):
+def build_section(wb, title, srow, capacity, students=()):
+    """Hoja de una sección. Sus datos generales viven en la fila `srow` de «Secciones»."""
+    last_row = FIRST_ROW + capacity - 1
     ws = wb.create_sheet(title)
     ws.sheet_view.showGridLines = False
     ws.sheet_properties.tabColor = INDIGO
+    sec = lambda c: f"'{SECTIONS}'!${col(c)}${srow}"
 
-    # Anchos
     ws.column_dimensions[col(C_NUM)].width = 5
     ws.column_dimensions[col(C_NAME)].width = 28
     for c in list(range(MT_W0, MT_W0 + MAX_WEEKS)) + list(range(FL_W0, FL_W0 + MAX_WEEKS)):
@@ -165,45 +177,48 @@ def build_class(wb, title, class_name, weeks_mt, weeks_fl, students=()):
     ws.column_dimensions.group(col(MT_W0), col(MT_W0 + MAX_WEEKS - 1), outline_level=1, hidden=False)
     ws.column_dimensions.group(col(FL_W0), col(FL_W0 + MAX_WEEKS - 1), outline_level=1, hidden=False)
 
-    # Encabezado de la hoja
-    ws["A1"] = "Clase"
+    # Encabezado: datos de la sección tomados de «Secciones»
+    ws["A1"] = "Sección"
     ws["A1"].font = F_MUTED
     ws["A1"].alignment = Alignment(vertical="center")
-    ws["B1"] = class_name
+    ws["B1"] = f'=IF({sec(S_CODE)}="","(sin código)",{sec(S_CODE)})'
     ws["B1"].font = F_TITLE
+    merge(ws, "C1:R1",
+          f'=TRIM({sec(S_SUBJECT)}&IF({sec(S_DAYS)}="",""," · "&{sec(S_DAYS)})&IF({sec(S_TIME)}="",""," · "&{sec(S_TIME)}))',
+          font=font(size=13, color="6B7386"), alignment=Alignment(vertical="center"))
     ws.row_dimensions[1].height = 30
-    ws["A2"], ws["C2"] = "Semanas de MT (1-12)", weeks_mt
-    ws["A3"], ws["C3"] = "Semanas de FL (1-12)", weeks_fl
+    ws["A2"], ws["C2"], ws["D2"] = "Semanas MT / FL", f"={sec(S_WMT)}", f"={sec(S_WFL)}"
+    ws["A3"], ws["C3"] = "Cupo (nº de estudiantes)", f"={sec(S_CUPO)}"
+    ws["D3"] = "↺ se cambian en «Secciones»"
+    ws["D3"].font = F_MUTED
+    ws["D3"].hyperlink = f"#'{SECTIONS}'!A{srow}"
     for r in (2, 3):
         ws.merge_cells(f"A{r}:B{r}")
         ws[f"A{r}"].font = F_HEAD
         ws[f"A{r}"].alignment = Alignment(horizontal="right", vertical="center")
-        c = ws[f"C{r}"]
-        c.font = Font(name="Calibri", size=12, bold=True, color=INDIGO)
-        c.alignment = CENTER
-        c.border = Border(left=Side("thin", INDIGO), right=Side("thin", INDIGO), top=Side("thin", INDIGO), bottom=Side("thin", INDIGO))
-    weeks_dv = DataValidation(type="whole", operator="between", formula1="1", formula2=str(MAX_WEEKS), allow_blank=False,
-                              showErrorMessage=True, errorTitle="Semanas", error=f"Escribe un número entero entre 1 y {MAX_WEEKS}.")
-    ws.add_data_validation(weeks_dv)
-    weeks_dv.add("C2:C3")
+    for ref in ("C2", "D2", "C3"):
+        ws[ref].font = font(size=12, bold=True, color=INDIGO)
+        ws[ref].alignment = CENTER
+        ws[ref].fill = FILL_CALC
 
-    rng = lambda c: f"${col(c)}${FIRST_ROW}:${col(c)}${LAST_ROW}"
+    rng = lambda c: f"${col(c)}${FIRST_ROW}:${col(c)}${last_row}"
     names = rng(C_NAME)
+    cnt = f"COUNTA({names})"
     stats = [
-        ("Estudiantes", f"=COUNTA({names})", "0"),
-        ("Promedio final /100", f'=IF(COUNTA({names})=0,"",AVERAGE({rng(C_FINAL)}))', "0.00"),
-        ("Promedio MT /40", f'=IF(COUNTA({names})=0,"",AVERAGE({rng(MT_TOTAL)}))', "0.00"),
-        ("Promedio FL /60", f'=IF(COUNTA({names})=0,"",AVERAGE({rng(FL_TOTAL)}))', "0.00"),
-        ("Aprobados", f'=IF(COUNTA({names})=0,"",COUNTIF({rng(C_STATE)},"Aprobado")&" de "&COUNTA({names}))', "@"),
-        ("Nota más alta", f'=IF(COUNTA({names})=0,"",MAX({rng(C_FINAL)}))', "0.00"),
+        ("Inscritos / cupo", f"={cnt}&\" / \"&{CUPO_CELL}", "@"),
+        ("Promedio final /100", f'=IF({cnt}=0,"",AVERAGE({rng(C_FINAL)}))', "0.00"),
+        ("Promedio MT /40", f'=IF({cnt}=0,"",AVERAGE({rng(MT_TOTAL)}))', "0.00"),
+        ("Promedio FL /60", f'=IF({cnt}=0,"",AVERAGE({rng(FL_TOTAL)}))', "0.00"),
+        ("Aprobados", f'=IF({cnt}=0,"",COUNTIF({rng(C_STATE)},"Aprobado")&" de "&{cnt})', "@"),
+        ("Nota más alta", f'=IF({cnt}=0,"",MAX({rng(C_FINAL)}))', "0.00"),
     ]
     for i, (label, formula, fmt) in enumerate(stats):
-        c0 = 5 + i * 3
+        c0 = 7 + i * 3
         a, b = col(c0), col(c0 + 2)
         accent = i == 1
-        merge(ws, f"{a}2:{b}2", label, font=Font(name="Calibri", size=9, bold=True, color="FFFFFF" if accent else "6B7386"),
+        merge(ws, f"{a}2:{b}2", label, font=font(size=9, bold=True, color="FFFFFF" if accent else "6B7386"),
               alignment=CENTER, fill=fill(INDIGO) if accent else FILL_HEAD)
-        merge(ws, f"{a}3:{b}3", formula, font=Font(name="Calibri", size=16, bold=True, color="FFFFFF" if accent else "1C2233"),
+        merge(ws, f"{a}3:{b}3", formula, font=font(size=16, bold=True, color="FFFFFF" if accent else "1C2233"),
               alignment=CENTER, fill=fill(INDIGO) if accent else FILL_HEAD)
         ws[f"{a}3"].number_format = fmt
     ws.row_dimensions[3].height = 28
@@ -217,9 +232,9 @@ def build_class(wb, title, class_name, weeks_mt, weeks_fl, students=()):
     # Encabezados de la tabla
     merge(ws, "A5:A7", "Nº", font=F_HEAD, fill=FILL_HEAD, alignment=CENTER, border=BORDER)
     merge(ws, "B5:B7", "Estudiante", font=F_HEAD, fill=FILL_HEAD, alignment=CENTER, border=BORDER)
-    merge(ws, f"{col(MT_W0)}5:{col(MT_TOTAL)}5", '="MITAD DE CICLO (MT) · "&SUM(MT_PART,MT_TAREA,MT_EXAMEN,MT_COMP)&" pts"',
+    merge(ws, f"{col(MT_W0)}5:{col(MT_TOTAL)}5", f'="MITAD DE CICLO (MT) · "&{MT_MAX}&" pts"',
           font=F_WHITE, fill=FILL_MT, alignment=CENTER)
-    merge(ws, f"{col(FL_W0)}5:{col(FL_TOTAL)}5", '="SEGUNDA MITAD (FL) · "&SUM(FL_PART,FL_TAREA,FL_EXAMEN,FL_COMP,FL_ORAL)&" pts"',
+    merge(ws, f"{col(FL_W0)}5:{col(FL_TOTAL)}5", f'="SEGUNDA MITAD (FL) · "&{FL_MAX}&" pts"',
           font=F_WHITE, fill=FILL_FL, alignment=CENTER)
     merge(ws, f"{col(C_FINAL)}5:{col(C_FINAL)}7", "Nota final\n/100", font=F_WHITE, fill=fill(INDIGO), alignment=CENTER, border=BORDER)
     merge(ws, f"{col(C_STATE)}5:{col(C_STATE)}7", "Estado", font=F_WHITE, fill=fill(INDIGO), alignment=CENTER, border=BORDER)
@@ -238,12 +253,11 @@ def build_class(wb, title, class_name, weeks_mt, weeks_fl, students=()):
     style_range(ws, f"{col(MT_W0)}7:{col(FL_TOTAL)}7", font=F_HEAD, fill=FILL_HEAD, alignment=CENTER, border=BORDER)
     ws.row_dimensions[7].height = 30
 
-    # Filas de estudiantes
-    for i in range(MAX_STUDENTS):
+    # Filas de estudiantes (todas las de la capacidad; las que pasan del cupo se ven en gris)
+    for i in range(capacity):
         r = FIRST_ROW + i
-        n = name_ref(r)
-        ws.cell(r, C_NUM, i + 1).font = F_MUTED
-        ws.cell(r, C_NUM).alignment = CENTER
+        n = f"${col(C_NAME)}{r}"
+        ws.cell(r, C_NUM, f'=IF({i + 1}<={CUPO_CELL},{i + 1},"")')
         for w0, c0, total, weights, weeks_cell in (
             (MT_W0, MT_C0, MT_TOTAL, MT_WEIGHTS, WEEKS_MT_CELL),
             (FL_W0, FL_C0, FL_TOTAL, FL_WEIGHTS, WEEKS_FL_CELL),
@@ -256,50 +270,47 @@ def build_class(wb, title, class_name, weeks_mt, weeks_fl, students=()):
         ws.cell(r, C_FINAL, f'=IF({n}="","",{col(MT_TOTAL)}{r}+{col(FL_TOTAL)}{r})')
         ws.cell(r, C_STATE, f'=IF({n}="","",IF(ROUND({col(C_FINAL)}{r},2)>=NOTA_APROB,"Aprobado","Reprobado"))')
 
-    body = f"A{FIRST_ROW}:{col(C_STATE)}{LAST_ROW}"
-    style_range(ws, body, border=BORDER, alignment=CENTER, number_format="0.##")
-    style_range(ws, f"B{FIRST_ROW}:B{LAST_ROW}", alignment=LEFT, number_format="@")
+    style_range(ws, f"A{FIRST_ROW}:{col(C_STATE)}{last_row}", border=BORDER, alignment=CENTER, number_format="0.##")
+    style_range(ws, f"A{FIRST_ROW}:A{last_row}", font=F_MUTED, number_format="0")
+    style_range(ws, f"B{FIRST_ROW}:B{last_row}", alignment=LEFT, number_format="@")
     for c in (MT_C0, FL_C0):
-        style_range(ws, f"{col(c)}{FIRST_ROW}:{col(c)}{LAST_ROW}", fill=FILL_CALC, number_format="0.00")
+        style_range(ws, f"{col(c)}{FIRST_ROW}:{col(c)}{last_row}", fill=FILL_CALC, number_format="0.00")
     for c, soft in ((MT_TOTAL, FILL_MT_SOFT), (FL_TOTAL, FILL_FL_SOFT)):
-        style_range(ws, f"{col(c)}{FIRST_ROW}:{col(c)}{LAST_ROW}", fill=soft, font=F_BOLD, number_format="0.00")
-    style_range(ws, f"{col(C_FINAL)}{FIRST_ROW}:{col(C_FINAL)}{LAST_ROW}", font=Font(name="Calibri", size=12, bold=True), number_format="0.00")
+        style_range(ws, f"{col(c)}{FIRST_ROW}:{col(c)}{last_row}", fill=soft, font=F_BOLD, number_format="0.00")
+    style_range(ws, f"{col(C_FINAL)}{FIRST_ROW}:{col(C_FINAL)}{last_row}", font=font(size=12, bold=True), number_format="0.00")
 
     # Validación 0-100 en las celdas de captura
     score_dv = DataValidation(type="decimal", operator="between", formula1="0", formula2="100", allow_blank=True,
-                              showErrorMessage=True, errorTitle="Nota inválida", error="La nota debe estar entre 0 y 100.",
-                              showInputMessage=False)
+                              showErrorMessage=True, errorTitle="Nota inválida", error="La nota debe estar entre 0 y 100.")
     ws.add_data_validation(score_dv)
-    inputs = [
-        f"{col(MT_W0)}{FIRST_ROW}:{col(MT_W0 + MAX_WEEKS - 1)}{LAST_ROW}",
-        f"{col(MT_C0 + 1)}{FIRST_ROW}:{col(MT_TOTAL - 1)}{LAST_ROW}",
-        f"{col(FL_W0)}{FIRST_ROW}:{col(FL_W0 + MAX_WEEKS - 1)}{LAST_ROW}",
-        f"{col(FL_C0 + 1)}{FIRST_ROW}:{col(FL_TOTAL - 1)}{LAST_ROW}",
-    ]
-    for ref in inputs:
-        score_dv.add(ref)
+    for c_from, c_to in ((MT_W0, MT_W0 + MAX_WEEKS - 1), (MT_C0 + 1, MT_TOTAL - 1),
+                         (FL_W0, FL_W0 + MAX_WEEKS - 1), (FL_C0 + 1, FL_TOTAL - 1)):
+        score_dv.add(f"{col(c_from)}{FIRST_ROW}:{col(c_to)}{last_row}")
 
+    # Cupo: nombre escrito fuera del cupo en rojo; filas fuera del cupo en gris
+    row_no = f"(ROW()-{FIRST_ROW - 1})"
+    ws.conditional_formatting.add(f"B{FIRST_ROW}:B{last_row}",
+                                  FormulaRule(formula=[f'AND({row_no}>{CUPO_CELL},$B{FIRST_ROW}<>"")'],
+                                              fill=FILL_BAD, font=FONT_BAD, stopIfTrue=True))
+    ws.conditional_formatting.add(f"A{FIRST_ROW}:{col(C_STATE)}{last_row}",
+                                  FormulaRule(formula=[f"{row_no}>{CUPO_CELL}"], fill=FILL_UNUSED, stopIfTrue=True))
     # Semanas fuera del rango configurado en gris
     for w0, weeks_cell in ((MT_W0, WEEKS_MT_CELL), (FL_W0, WEEKS_FL_CELL)):
-        ref = f"{col(w0)}7:{col(w0 + MAX_WEEKS - 1)}{LAST_ROW}"
+        ref = f"{col(w0)}7:{col(w0 + MAX_WEEKS - 1)}{last_row}"
         ws.conditional_formatting.add(ref, FormulaRule(formula=[f"{col(w0)}${INDEX_ROW}>{weeks_cell}"],
-                                                       fill=FILL_OFF, font=Font(name="Calibri", color="9CA3AF")))
+                                                       fill=FILL_OFF, font=font(color="9CA3AF")))
     # Nota final y estado por colores
-    final = f"{col(C_FINAL)}{FIRST_ROW}:{col(C_STATE)}{LAST_ROW}"
+    final = f"{col(C_FINAL)}{FIRST_ROW}:{col(C_STATE)}{last_row}"
     fc = f"${col(C_FINAL)}{FIRST_ROW}"
     ws.conditional_formatting.add(final, FormulaRule(formula=[f'AND({fc}<>"",ROUND({fc},2)>=NOTA_APROB)'],
-                                                     fill=fill("DCFCE7"), font=Font(name="Calibri", color="047857", bold=True), stopIfTrue=True))
+                                                     fill=fill("DCFCE7"), font=font(color="047857", bold=True), stopIfTrue=True))
     ws.conditional_formatting.add(final, FormulaRule(formula=[f'AND({fc}<>"",{fc}>=NOTA_APROB-10)'],
-                                                     fill=fill("FEF3C7"), font=Font(name="Calibri", color="B45309", bold=True), stopIfTrue=True))
-    ws.conditional_formatting.add(final, FormulaRule(formula=[f'{fc}<>""'],
-                                                     fill=fill("FEE2E2"), font=Font(name="Calibri", color="DC2626", bold=True)))
-    # Barras en los totales
-    for c, color, mx in ((MT_TOTAL, MT_BLUE, "SUM(MT_PART,MT_TAREA,MT_EXAMEN,MT_COMP)"),
-                         (FL_TOTAL, FL_PURPLE, "SUM(FL_PART,FL_TAREA,FL_EXAMEN,FL_COMP,FL_ORAL)")):
-        ws.conditional_formatting.add(f"{col(c)}{FIRST_ROW}:{col(c)}{LAST_ROW}",
+                                                     fill=fill("FEF3C7"), font=font(color="B45309", bold=True), stopIfTrue=True))
+    ws.conditional_formatting.add(final, FormulaRule(formula=[f'{fc}<>""'], fill=FILL_BAD, font=FONT_BAD))
+    for c, color, mx in ((MT_TOTAL, MT_BLUE, MT_MAX), (FL_TOTAL, FL_PURPLE, FL_MAX)):
+        ws.conditional_formatting.add(f"{col(c)}{FIRST_ROW}:{col(c)}{last_row}",
                                       DataBarRule(start_type="num", start_value=0, end_type="formula", end_value=mx, color=color))
 
-    # Datos
     for i, (name, mt_weeks, mt_scores, fl_weeks, fl_scores) in enumerate(students):
         r = FIRST_ROW + i
         ws.cell(r, C_NAME, name)
@@ -321,55 +332,90 @@ def build_class(wb, title, class_name, weeks_mt, weeks_fl, students=()):
     return ws
 
 
-def build_summary(wb, class_sheets):
-    ws = wb.create_sheet("Resumen", 0)
+def build_sections_sheet(wb, sections, capacity):
+    """Hoja «Secciones»: datos editables de cada sección y sus resultados."""
+    ws = wb.create_sheet(SECTIONS, 0)
     ws.sheet_view.showGridLines = False
     ws.sheet_properties.tabColor = "1C2233"
-    widths = [3, 34, 13, 13, 13, 15, 13, 13, 13]
-    for i, w in enumerate(widths, start=1):
-        ws.column_dimensions[col(i)].width = w
-    ws["B1"] = "Panel de calificaciones"
+    widths = {1: 3, S_CODE: 14, S_DAYS: 13, S_TIME: 19, S_SUBJECT: 20, S_CUPO: 9, S_WMT: 9, S_WFL: 9,
+              S_ENROLLED: 11, S_AVG_MT: 10, S_AVG_FL: 10, S_AVG_FINAL: 11, S_PASSED: 11, S_PCT: 12, S_BEST: 10, S_LINK: 10}
+    for c, w in widths.items():
+        ws.column_dimensions[col(c)].width = w
+    ws["B1"] = "Secciones"
     ws["B1"].font = F_TITLE
-    ws["B2"] = "Resumen de todas las clases. Abre la hoja de cada clase para registrar notas."
+    ws["B2"] = ("Edita las celdas blancas: código, días, horario, materia, cupo (nº de estudiantes) y semanas. "
+                "Los resultados se calculan solos. «Abrir →» lleva a la hoja de cada sección.")
     ws["B2"].font = F_MUTED
-    headers = ["Clase", "Estudiantes", "Prom. MT /40", "Prom. FL /60", "Prom. final /100", "Aprobados", "% aprobados", "Nota más alta"]
-    for i, h in enumerate(headers):
-        c = ws.cell(4, 2 + i, h)
-        c.font = F_WHITE
-        c.fill = fill(INDIGO)
-        c.alignment = CENTER
-        c.border = BORDER
-    ws.row_dimensions[4].height = 30
-    rng = lambda c: f"${col(c)}${FIRST_ROW}:${col(c)}${LAST_ROW}"
-    for i, sheet in enumerate(class_sheets):
-        r = 5 + i
+
+    merge(ws, f"{col(S_CODE)}3:{col(S_WFL)}3", "DATOS DE LA SECCIÓN (editable)", font=F_WHITE, fill=fill(INDIGO), alignment=CENTER)
+    merge(ws, f"{col(S_ENROLLED)}3:{col(S_LINK)}3", "RESULTADOS (automático)", font=F_WHITE, fill=fill("1C2233"), alignment=CENTER)
+    headers = {S_CODE: "Código", S_DAYS: "Días", S_TIME: "Horario", S_SUBJECT: "Materia / nivel", S_CUPO: "Cupo\n(nº est.)",
+               S_WMT: "Semanas\nMT", S_WFL: "Semanas\nFL", S_ENROLLED: "Inscritos", S_AVG_MT: "Prom. MT\n/40",
+               S_AVG_FL: "Prom. FL\n/60", S_AVG_FINAL: "Prom. final\n/100", S_PASSED: "Aprobados", S_PCT: "% aprobados",
+               S_BEST: "Nota más\nalta", S_LINK: "Hoja"}
+    for c, h in headers.items():
+        cell = ws.cell(4, c, h)
+        cell.font, cell.fill, cell.alignment, cell.border = F_HEAD, FILL_HEAD, CENTER, BORDER
+    ws.row_dimensions[4].height = 32
+
+    last = S_FIRST_ROW + len(sections) - 1
+    rng = lambda c: f"${col(c)}${FIRST_ROW}:${col(c)}${FIRST_ROW + capacity - 1}"
+    for i, (sheet, data) in enumerate(sections):
+        r = S_FIRST_ROW + i
+        for c, v in zip(range(S_CODE, S_WFL + 1), data):
+            ws.cell(r, c, v)
         s = f"'{sheet}'!"
         cnt = f"COUNTA({s}{rng(C_NAME)})"
-        cells = [
-            f"={s}$B$1",
-            f"={cnt}",
-            f'=IF({cnt}=0,"",AVERAGE({s}{rng(MT_TOTAL)}))',
-            f'=IF({cnt}=0,"",AVERAGE({s}{rng(FL_TOTAL)}))',
-            f'=IF({cnt}=0,"",AVERAGE({s}{rng(C_FINAL)}))',
-            f'=COUNTIF({s}{rng(C_STATE)},"Aprobado")',
-            f'=IF({cnt}=0,"",COUNTIF({s}{rng(C_STATE)},"Aprobado")/{cnt})',
-            f'=IF({cnt}=0,"",MAX({s}{rng(C_FINAL)}))',
-        ]
-        fmts = ["@", "0", "0.00", "0.00", "0.00", "0", "0%", "0.00"]
-        for j, (v, fmt) in enumerate(zip(cells, fmts)):
-            c = ws.cell(r, 2 + j, v)
-            c.number_format = fmt
-            c.border = BORDER
-            c.alignment = LEFT if j == 0 else CENTER
-        ws.cell(r, 2).hyperlink = f"#'{sheet}'!A1"
-        ws.cell(r, 2).font = Font(name="Calibri", color=INDIGO, bold=True, underline="single")
-        ws.cell(r, 6).font = F_BOLD
-    last = 4 + len(class_sheets)
-    fref = f"F5:F{last}"
-    ws.conditional_formatting.add(fref, FormulaRule(formula=['AND(F5<>"",F5>=NOTA_APROB)'], font=Font(name="Calibri", color="047857", bold=True)))
-    ws.conditional_formatting.add(fref, FormulaRule(formula=['AND(F5<>"",F5<NOTA_APROB)'], font=Font(name="Calibri", color="DC2626", bold=True)))
-    ws.conditional_formatting.add(f"H5:H{last}", DataBarRule(start_type="num", start_value=0, end_type="num", end_value=1, color="10B981"))
-    ws.freeze_panes = "B5"
+        results = {
+            S_ENROLLED: (f"={cnt}", "0"),
+            S_AVG_MT: (f'=IF({cnt}=0,"",AVERAGE({s}{rng(MT_TOTAL)}))', "0.00"),
+            S_AVG_FL: (f'=IF({cnt}=0,"",AVERAGE({s}{rng(FL_TOTAL)}))', "0.00"),
+            S_AVG_FINAL: (f'=IF({cnt}=0,"",AVERAGE({s}{rng(C_FINAL)}))', "0.00"),
+            S_PASSED: (f'=COUNTIF({s}{rng(C_STATE)},"Aprobado")', "0"),
+            S_PCT: (f'=IF({cnt}=0,"",COUNTIF({s}{rng(C_STATE)},"Aprobado")/{cnt})', "0%"),
+            S_BEST: (f'=IF({cnt}=0,"",MAX({s}{rng(C_FINAL)}))', "0.00"),
+            S_LINK: ("Abrir →", "@"),
+        }
+        for c, (v, fmt) in results.items():
+            ws.cell(r, c, v).number_format = fmt
+        link = ws.cell(r, S_LINK)
+        link.hyperlink = f"#'{sheet}'!A1"
+        link.font = font(color=INDIGO, bold=True, underline="single")
+        for c in range(S_CODE, S_LINK + 1):
+            cell = ws.cell(r, c)
+            cell.border = BORDER
+            cell.alignment = CENTER if c not in (S_SUBJECT,) else LEFT
+            if c >= S_ENROLLED and c != S_LINK:
+                cell.fill = FILL_HEAD
+        ws.cell(r, S_CODE).font = font(size=12, bold=True, color=INDIGO)
+        ws.cell(r, S_AVG_FINAL).font = F_BOLD
+
+    code_rng = f"${col(S_CODE)}${S_FIRST_ROW}:${col(S_CODE)}${last}"
+    first_code = f"{col(S_CODE)}{S_FIRST_ROW}"
+    dv_code = DataValidation(type="custom", formula1=f"COUNTIF({code_rng},{first_code})=1", allow_blank=True,
+                             showErrorMessage=True, errorTitle="Código repetido", error="Ya existe una sección con ese código.")
+    dv_cupo = DataValidation(type="whole", operator="between", formula1="1", formula2=str(capacity), showErrorMessage=True,
+                             errorTitle="Cupo", error=f"El cupo debe ser un número entero entre 1 y {capacity}.")
+    dv_weeks = DataValidation(type="whole", operator="between", formula1="1", formula2=str(MAX_WEEKS), showErrorMessage=True,
+                              errorTitle="Semanas", error=f"Escribe un número entero entre 1 y {MAX_WEEKS}.")
+    for dv, c in ((dv_code, S_CODE), (dv_cupo, S_CUPO)):
+        ws.add_data_validation(dv)
+        dv.add(f"{col(c)}{S_FIRST_ROW}:{col(c)}{last}")
+    ws.add_data_validation(dv_weeks)
+    dv_weeks.add(f"{col(S_WMT)}{S_FIRST_ROW}:{col(S_WFL)}{last}")
+
+    enrolled, cupo, final = (f"{col(c)}{S_FIRST_ROW}" for c in (S_ENROLLED, S_CUPO, S_AVG_FINAL))
+    ws.conditional_formatting.add(f"{col(S_ENROLLED)}{S_FIRST_ROW}:{col(S_ENROLLED)}{last}",
+                                  FormulaRule(formula=[f"{enrolled}>{cupo}"], fill=FILL_BAD, font=FONT_BAD))
+    avg_ref = f"{col(S_AVG_FINAL)}{S_FIRST_ROW}:{col(S_AVG_FINAL)}{last}"
+    ws.conditional_formatting.add(avg_ref, FormulaRule(formula=[f'AND({final}<>"",{final}>=NOTA_APROB)'], font=font(color="047857", bold=True)))
+    ws.conditional_formatting.add(avg_ref, FormulaRule(formula=[f'AND({final}<>"",{final}<NOTA_APROB)'], font=FONT_BAD))
+    ws.conditional_formatting.add(f"{col(S_PCT)}{S_FIRST_ROW}:{col(S_PCT)}{last}",
+                                  DataBarRule(start_type="num", start_value=0, end_type="num", end_value=1, color="10B981"))
+
+    note = ws.cell(last + 2, S_CODE, f"Inscritos en rojo = hay más estudiantes que el cupo; sube el cupo (máx. {capacity}).")
+    note.font = F_MUTED
+    ws.freeze_panes = ws.cell(S_FIRST_ROW, S_DAYS)
     ws.page_setup.orientation = "landscape"
     ws.page_setup.fitToWidth = 1
     ws.page_setup.fitToHeight = 0
@@ -385,21 +431,31 @@ DEMO = [
 ]
 
 
-def main(out):
+def main(out, n_sections, capacity):
+    sections = list(DEFAULT_SECTIONS[:n_sections])
+    for i in range(len(sections), n_sections):
+        sections.append((f"SEC-{i + 1:03d}", "", "", "", min(25, capacity), 8, 8))
+    sections = [(code, days, time, subject, min(cupo, capacity), wmt, wfl)
+                for code, days, time, subject, cupo, wmt, wfl in sections]
+    sheet_names = [s[0] for s in sections]
+
     wb = Workbook()
     wb.remove(wb.active)
-    build_config(wb)
-    sheets = ["Clase A", "Clase B", "Clase C"]
-    build_class(wb, sheets[0], "Inglés I — Sección A", 4, 4, DEMO)
-    build_class(wb, sheets[1], "Clase B (escribe el nombre)", 8, 8)
-    build_class(wb, sheets[2], "Clase C (escribe el nombre)", 8, 8)
-    build_summary(wb, sheets)
+    build_config(wb, capacity)
+    for i, name in enumerate(sheet_names):
+        build_section(wb, name, S_FIRST_ROW + i, capacity, DEMO if i == 0 else ())
+    build_sections_sheet(wb, list(zip(sheet_names, sections)), capacity)
     wb.move_sheet(CONFIG, offset=len(wb.sheetnames))
     wb.active = 0
     wb.calculation.fullCalcOnLoad = True
     wb.save(out)
-    print(f"Generado: {out}")
+    print(f"Generado: {out} ({n_sections} secciones, capacidad {capacity} estudiantes por sección)")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("notas-calificaciones.xlsx"))
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("salida", nargs="?", type=Path, default=Path(__file__).with_name("notas-calificaciones.xlsx"))
+    p.add_argument("--secciones", type=int, default=8, help="número de secciones (hojas) a crear")
+    p.add_argument("--capacidad", type=int, default=60, help="máximo de estudiantes por sección (filas preparadas)")
+    a = p.parse_args()
+    main(a.salida, max(1, a.secciones), max(1, a.capacidad))
