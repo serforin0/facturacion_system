@@ -1,0 +1,1682 @@
+[
+  {
+    "nombre": "10up",
+    "sitio": "https://10up.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "15Five",
+    "sitio": "https://www.15five.com",
+    "region": "Europe, Americas"
+  },
+  {
+    "nombre": "17hats",
+    "sitio": "https://www.17hats.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "1Password",
+    "sitio": "https://www.1password.com",
+    "region": "North America, UK"
+  },
+  {
+    "nombre": "42 Technologies",
+    "sitio": "https://www.42technologies.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Abstract API",
+    "sitio": "https://www.abstractapi.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "acct",
+    "sitio": "https://acct.global",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Acquia",
+    "sitio": "https://www.acquia.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "ActiveCampaign",
+    "sitio": "https://www.activecampaign.com",
+    "region": "Dublin, Ireland; USA"
+  },
+  {
+    "nombre": "Adeva",
+    "sitio": "https://adevait.com",
+    "region": "Asia, Africa, Europe, South America, USA"
+  },
+  {
+    "nombre": "Adzuna",
+    "sitio": "https://www.adzuna.co.uk",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "AE Studio",
+    "sitio": "https://ae.studio",
+    "region": "USA, BR"
+  },
+  {
+    "nombre": "Aerolab",
+    "sitio": "https://aerolab.co",
+    "region": "Latin America"
+  },
+  {
+    "nombre": "Aha!",
+    "sitio": "https://www.aha.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Airbank",
+    "sitio": "https://www.joinairbank.com",
+    "region": "Europe, Americas, Africa, Western Asia"
+  },
+  {
+    "nombre": "Airbyte",
+    "sitio": "https://airbyte.com",
+    "region": "Europe, North America, Latin America"
+  },
+  {
+    "nombre": "Alight Solutions",
+    "sitio": "https://alight.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Alley",
+    "sitio": "https://alley.co",
+    "region": "USA, Canada, Western Europe"
+  },
+  {
+    "nombre": "AlphaSights",
+    "sitio": "https://engineering.alphasights.com",
+    "region": "USA, UK, (EST, GMT)"
+  },
+  {
+    "nombre": "Amazon",
+    "sitio": "https://www.amazon.jobs/en/locations/virtual-locations",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Ambaum",
+    "sitio": "https://ambaum.com",
+    "region": "USA, Europe"
+  },
+  {
+    "nombre": "Andela",
+    "sitio": "https://andela.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Anomali",
+    "sitio": "https://www.anomali.com/company/careers",
+    "region": "USA, UK, Singapore"
+  },
+  {
+    "nombre": "Applaudo",
+    "sitio": "https://applaudostudios.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Appstractor Corporation",
+    "sitio": "https://www.appstractor.com",
+    "region": "USA, UK, Israel"
+  },
+  {
+    "nombre": "Appwrite",
+    "sitio": "https://appwrite.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "argyle",
+    "sitio": "https://argyle.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "ARK",
+    "sitio": "https://www.ark.io/careers",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Arkency",
+    "sitio": "https://arkency.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Artefactual Systems",
+    "sitio": "https://www.artefactual.com",
+    "region": "UTC-8 to UTC+2"
+  },
+  {
+    "nombre": "Articulate",
+    "sitio": "https://www.articulate.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Atlassian",
+    "sitio": "https://www.atlassian.com",
+    "region": "USA, Europe, Asia, Australia"
+  },
+  {
+    "nombre": "Audiense",
+    "sitio": "https://www.audiense.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Aula Education",
+    "sitio": "https://aula.education",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Auth0",
+    "sitio": "https://auth0.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Automattic",
+    "sitio": "https://automattic.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Axelerant",
+    "sitio": "https://axelerant.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Bairesdev",
+    "sitio": "https://bairesdev.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Balena",
+    "sitio": "https://www.balena.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Balsamiq",
+    "sitio": "https://balsamiq.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Bandcamp",
+    "sitio": "https://bandcamp.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "BandLab",
+    "sitio": "https://bandlab.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Bandzoogle",
+    "sitio": "https://bandzoogle.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Baremetrics",
+    "sitio": "https://baremetrics.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Basecamp",
+    "sitio": "https://basecamp.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "BeBanjo",
+    "sitio": "https://bebanjo.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "BeenVerified",
+    "sitio": "https://www.beenverified.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Best Practical Solutions",
+    "sitio": "https://bestpractical.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Betable",
+    "sitio": "https://corp.betable.com",
+    "region": "USA, Europe"
+  },
+  {
+    "nombre": "BetaPeak",
+    "sitio": "https://betapeak.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "BeyondPricing",
+    "sitio": "https://beyondpricing.com",
+    "region": "USA, Europe"
+  },
+  {
+    "nombre": "Bit Zesty",
+    "sitio": "https://bitzesty.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Bitnami",
+    "sitio": "https://bitnami.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Bitovi",
+    "sitio": "https://bitovi.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Bizink",
+    "sitio": "https://bizinkonline.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Boldare",
+    "sitio": "https://boldare.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Bonsai",
+    "sitio": "https://www.hellobonsai.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Bounteous",
+    "sitio": "https://bounteous.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Brainstorm Force",
+    "sitio": "https://brainstormforce.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Brikl",
+    "sitio": "https://www.brikl.com",
+    "region": "North America, Asia"
+  },
+  {
+    "nombre": "BriteCore",
+    "sitio": "https://britecore.com",
+    "region": "USA, Worldwide"
+  },
+  {
+    "nombre": "Broadwing",
+    "sitio": "https://www.broadwing.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Buffer",
+    "sitio": "https://buffer.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Bugfender",
+    "sitio": "https://bugfender.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "BuySellAds",
+    "sitio": "https://www.buysellads.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Calibre",
+    "sitio": "https://calibreapp.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Canonical",
+    "sitio": "https://www.canonical.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Capchase",
+    "sitio": "https://www.capchase.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "CareCru",
+    "sitio": "https://carecru.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "CareMessage",
+    "sitio": "https://caremessage.org/careers",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "CartoDB",
+    "sitio": "https://cartodb.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "CartStack",
+    "sitio": "https://www.cartstack.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Celsius",
+    "sitio": "https://celsius.network",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "ChatGen",
+    "sitio": "https://chatgen.ai",
+    "region": "India, USA"
+  },
+  {
+    "nombre": "Chef",
+    "sitio": "https://www.chef.io",
+    "region": "USA, UK"
+  },
+  {
+    "nombre": "Chess",
+    "sitio": "https://www.chess.com/jobs",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Chroma",
+    "sitio": "https://hichroma.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "CircleCI",
+    "sitio": "https://circleci.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "CivicActions",
+    "sitio": "https://civicactions.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Civo",
+    "sitio": "https://www.civo.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Clevertech",
+    "sitio": "https://clevertech.biz",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "ClickUp",
+    "sitio": "https://clickup.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Close",
+    "sitio": "https://close.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Coalition Technologies",
+    "sitio": "https://coalitiontechnologies.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Codea IT",
+    "sitio": "https://www.codeait.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "CodePen",
+    "sitio": "https://codepen.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "CodeSandbox",
+    "sitio": "https://codesandbox.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Codeship",
+    "sitio": "https://codeship.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Codestunts",
+    "sitio": "https://codestunts.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Coinbase",
+    "sitio": "https://www.coinbase.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Collabora",
+    "sitio": "https://www.collabora.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Compose",
+    "sitio": "https://www.compose.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Compucorp",
+    "sitio": "https://www.compucorp.co.uk",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Connexa",
+    "sitio": "https://www.connexa.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "ConsenSys",
+    "sitio": "https://consensys.net",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Conversio",
+    "sitio": "https://conversio.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Convert",
+    "sitio": "https://www.convert.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Crossover",
+    "sitio": "https://www.crossover.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Crowdstrike",
+    "sitio": "https://www.crowdstrike.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Cueup",
+    "sitio": "https://cueup.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Customer.io",
+    "sitio": "https://customer.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Cuvette",
+    "sitio": "https://cuvette.tech",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "CWT",
+    "sitio": "https://www.mycwt.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "DappRadar",
+    "sitio": "https://dappradar.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "DashboardHub",
+    "sitio": "https://dashboardhub.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Dashlane",
+    "sitio": "https://dashlane.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Data Science Brigade",
+    "sitio": "https://dsbrigade.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Data Science Dojo",
+    "sitio": "https://datasciencedojo.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Datadog",
+    "sitio": "https://www.datadoghq.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "DataStax",
+    "sitio": "https://www.datastax.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "DealDash",
+    "sitio": "http://www.dealdash.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Delighted",
+    "sitio": "https://delighted.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Designcode",
+    "sitio": "https://designcode.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Deskpass",
+    "sitio": "https://www.deskpass.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Dev Spotlight",
+    "sitio": "https://www.devspotlight.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Devsquad",
+    "sitio": "https://devsquad.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Dgraph",
+    "sitio": "https://dgraph.io",
+    "region": "Americas"
+  },
+  {
+    "nombre": "DigitalOcean",
+    "sitio": "https://www.digitalocean.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Digitise",
+    "sitio": "https://jobs.gohire.io/digitise-xwcflqaab/",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Discourse",
+    "sitio": "https://www.discourse.org",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "DNSimple",
+    "sitio": "https://dnsimple.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Doist",
+    "sitio": "https://doist.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Donut App",
+    "sitio": "https://www.donut.app",
+    "region": "USA, EU"
+  },
+  {
+    "nombre": "DroneDeploy",
+    "sitio": "https://www.dronedeploy.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Dropbox",
+    "sitio": "https://www.dropbox.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Drupal Jedi",
+    "sitio": "https://drupaljedi.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "DuckDuckGo",
+    "sitio": "https://duckduckgo.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "EarthOfDrones",
+    "sitio": "https://earthofdrones.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Edgio",
+    "sitio": "https://edg.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Edify",
+    "sitio": "https://edify.cr",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Elastic",
+    "sitio": "https://www.elastic.co",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Emsisoft",
+    "sitio": "https://www.emsisoft.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "EngineYard (Support Team)",
+    "sitio": "https://www.engineyard.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Envato",
+    "sitio": "https://envato.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Envoy",
+    "sitio": "https://envoy.com",
+    "region": "USA, Canada, Colombia"
+  },
+  {
+    "nombre": "Epam",
+    "sitio": "https://epam.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Epic Games",
+    "sitio": "https://www.epicgames.com/site/en-US/careers",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Epilocal",
+    "sitio": "https://www.epilocal.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Ergeon",
+    "sitio": "https://www.ergeon.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Etsy",
+    "sitio": "https://www.etsy.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Evil Martians",
+    "sitio": "https://evilmartians.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Evrone",
+    "sitio": "https://evrone.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "ExportData",
+    "sitio": "https://www.exportdata.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Eyeo (Adblock Plus)",
+    "sitio": "https://eyeo.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "FactorialHR",
+    "sitio": "https://www.factorialhr.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Faithlife",
+    "sitio": "https://www.faithlife.com",
+    "region": "USA, Mexico"
+  },
+  {
+    "nombre": "Fastly",
+    "sitio": "https://www.fastly.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Fauna",
+    "sitio": "https://www.fauna.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Featurist",
+    "sitio": "https://www.featurist.co.uk",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Fetlife",
+    "sitio": "https://fetlife.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "FFW Agency",
+    "sitio": "https://ffwagency.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "FingerprintJS",
+    "sitio": "https://fingerprintjs.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Fire Engine Red",
+    "sitio": "https://fire-engine-red.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Fiverr",
+    "sitio": "https://www.fiverr.com",
+    "region": "North America, Asia"
+  },
+  {
+    "nombre": "FivexL",
+    "sitio": "https://fivexl.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Fly.io",
+    "sitio": "https://fly.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "fohandboh",
+    "sitio": "https://fohandboh.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Formidable",
+    "sitio": "https://www.formidable.com",
+    "region": "USA, Canada, UK, Europe"
+  },
+  {
+    "nombre": "Formstack",
+    "sitio": "https://www.formstack.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Four Kitchens",
+    "sitio": "https://fourkitchens.com",
+    "region": "North America, Latin America"
+  },
+  {
+    "nombre": "Freeagent",
+    "sitio": "https://www.freeagent.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Functionize",
+    "sitio": "https://www.functionize.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "General Assembly",
+    "sitio": "https://generalassemb.ly",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "GFT",
+    "sitio": "https://www.gft.com",
+    "region": "Asia, Europe, Latin America, North America"
+  },
+  {
+    "nombre": "Ghost Foundation",
+    "sitio": "https://ghost.org",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Ghost Inspector",
+    "sitio": "https://ghostinspector.com",
+    "region": "North America, Latin America, Caribbean"
+  },
+  {
+    "nombre": "GitHub",
+    "sitio": "https://github.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "GitLab",
+    "sitio": "https://about.gitlab.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "GitPrime",
+    "sitio": "https://gitprime.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Glenn Website Design",
+    "sitio": "https://glennwebsitedesign.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Glitch",
+    "sitio": "https://www.glitch.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Gluware",
+    "sitio": "https://gluware.com",
+    "region": "USA, UK"
+  },
+  {
+    "nombre": "GoDaddy",
+    "sitio": "https://www.godaddy.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "GoHiring",
+    "sitio": "https://www.gohiring.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Grafana Labs",
+    "sitio": "https://grafana.com",
+    "region": "USA and EMEA/EST Timezones"
+  },
+  {
+    "nombre": "Granicus",
+    "sitio": "https://granicus.com",
+    "region": "USA, UK, Australia, India"
+  },
+  {
+    "nombre": "Graylog",
+    "sitio": "https://www.graylog.org",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Groove",
+    "sitio": "https://www.groovehq.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Grou.ps",
+    "sitio": "https://build.gr.ps",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Grubhub",
+    "sitio": "https://www.grubhub.com",
+    "region": "USA / Worldwide"
+  },
+  {
+    "nombre": "Gruntwork",
+    "sitio": "https://www.gruntwork.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Hanno",
+    "sitio": "https://hanno.co",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Hanzo",
+    "sitio": "https://hanzo.co",
+    "region": "USA, UK, Europe"
+  },
+  {
+    "nombre": "Harvest",
+    "sitio": "https://www.getharvest.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Hashex",
+    "sitio": "https://hashex.org",
+    "region": "US, Asia, Europe"
+  },
+  {
+    "nombre": "HashiCorp",
+    "sitio": "https://www.hashicorp.com",
+    "region": "USA, CA, UK, DE, FR, NL, AU, JPN"
+  },
+  {
+    "nombre": "HE:labs",
+    "sitio": "https://www.helabs.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Heap",
+    "sitio": "https://heapanalytics.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Help Scout",
+    "sitio": "https://www.helpscout.net",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Heroku",
+    "sitio": "https://www.heroku.com",
+    "region": "USA, CA, UK, Europe"
+  },
+  {
+    "nombre": "Honeybadger",
+    "sitio": "https://www.honeybadger.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Honeycomb",
+    "sitio": "https://honeycomb.tv",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Hopper",
+    "sitio": "https://www.hopper.com",
+    "region": "USA, CA, UK, BG, PH, CO"
+  },
+  {
+    "nombre": "Hotjar",
+    "sitio": "https://careers.hotjar.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Hudl",
+    "sitio": "https://www.hudl.com",
+    "region": "USA, UK"
+  },
+  {
+    "nombre": "Hugo",
+    "sitio": "https://hugo.events",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Human Made",
+    "sitio": "https://hmn.md",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Hypergiant",
+    "sitio": "https://www.hypergiant.com/contact",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Hypothesis",
+    "sitio": "https://hypothes.is",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "IBM",
+    "sitio": "https://www.ibm.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "IDoneThis",
+    "sitio": "https://idonethis.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "iOS App Templates",
+    "sitio": "https://www.iosapptemplates.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "IPInfo",
+    "sitio": "https://ipinfo.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "IQVIA",
+    "sitio": "https://jobs.iqvia.com/our-company",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "iRonin",
+    "sitio": "https://www.ironin.it",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Iterative",
+    "sitio": "https://www.iterative.ai",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "iwantmyname",
+    "sitio": "https://iwantmyname.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Jaya Tech",
+    "sitio": "https://jaya.tech",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Jitbit",
+    "sitio": "https://www.jitbit.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Jitera",
+    "sitio": "https://iruza-inc.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Jobsity",
+    "sitio": "https://recruitment.jobsity.com",
+    "region": "USA, LATAM"
+  },
+  {
+    "nombre": "Jolly Good Code",
+    "sitio": "https://www.jollygoodcode.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Joyent",
+    "sitio": "https://www.joyent.com/careers",
+    "region": "USA, UK, Canada, SK, SG"
+  },
+  {
+    "nombre": "Kaggle",
+    "sitio": "https://kaggle.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "kea",
+    "sitio": "https://kea.ai",
+    "region": "North and Latin America"
+  },
+  {
+    "nombre": "Kentik",
+    "sitio": "https://www.kentik.com/careers",
+    "region": "USA, Europe, APAC"
+  },
+  {
+    "nombre": "Kinsta",
+    "sitio": "https://kinsta.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Kiprosh",
+    "sitio": "https://kiprosh.com",
+    "region": "USA, India"
+  },
+  {
+    "nombre": "Kissmetrics",
+    "sitio": "https://www.kissmetrics.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Klaviyo",
+    "sitio": "https://www.klaviyo.com",
+    "region": "USA, UK"
+  },
+  {
+    "nombre": "Kodify",
+    "sitio": "https://kodify.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Koding",
+    "sitio": "https://koding.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Komoot",
+    "sitio": "https://www.komoot.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Kona",
+    "sitio": "https://www.heykona.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Kraken",
+    "sitio": "https://kraken.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Labelbox",
+    "sitio": "https://labelbox.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Lambda School",
+    "sitio": "https://www.lambdaschool.com",
+    "region": "USA, Europe"
+  },
+  {
+    "nombre": "LaterPay",
+    "sitio": "https://www.laterpay.net",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Leadership Success",
+    "sitio": "https://www.leadershipsuccess.co",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Leadfeeder",
+    "sitio": "https://www.leadfeeder.com",
+    "region": "Europe, North America"
+  },
+  {
+    "nombre": "LeadIQ",
+    "sitio": "https://leadiq.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Lifetime Value Company",
+    "sitio": "https://www.ltvco.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Lightbend",
+    "sitio": "https://www.lightbend.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Lightspeed",
+    "sitio": "https://www.lightspeedhq.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Linaro",
+    "sitio": "https://www.linaro.org",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Linux Foundation",
+    "sitio": "https://www.linuxfoundation.org",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "LionSher",
+    "sitio": "https://lionsher.com/careers",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Litmus",
+    "sitio": "https://litmus.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "LivePerson",
+    "sitio": "https://www.liveperson.com/company/careers",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Localistico",
+    "sitio": "https://localistico.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "LogDNA",
+    "sitio": "https://logdna.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Lullabot",
+    "sitio": "https://www.lullabot.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Luxoft",
+    "sitio": "https://www.luxoft.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "madewithlove",
+    "sitio": "https://madewithlove.com",
+    "region": "UTC-5 to UTC+3"
+  },
+  {
+    "nombre": "MailerLite",
+    "sitio": "https://www.mailerlite.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Manifold",
+    "sitio": "https://manifold.co",
+    "region": "UTC-9 to UTC+1"
+  },
+  {
+    "nombre": "Mapbox",
+    "sitio": "https://www.mapbox.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "MetaMask",
+    "sitio": "https://metamask.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "MeteorOps",
+    "sitio": "https://meteorops.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Microsoft",
+    "sitio": "https://www.microsoft.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Mindful",
+    "sitio": "https://getmindful.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Mixmax",
+    "sitio": "https://mixmax.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "MixRank",
+    "sitio": "https://mixrank.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Mobile Jazz",
+    "sitio": "https://mobilejazz.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Modern Tribe",
+    "sitio": "https://tri.be",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Modsquad",
+    "sitio": "https://modsquad.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Molteo",
+    "sitio": "https://molteo.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "MongoDB",
+    "sitio": "https://mongodb.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Muck Rack",
+    "sitio": "https://muckrack.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Mux",
+    "sitio": "https://mux.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Mycelium",
+    "sitio": "https://mycelium.ventures",
+    "region": "North America, Europe, Oceania"
+  },
+  {
+    "nombre": "MySQL",
+    "sitio": "https://www.mysql.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Nagarro",
+    "sitio": "https://www.nagarro.com/en",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "NetApp",
+    "sitio": "https://www.netapp.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Netguru",
+    "sitio": "https://www.netguru.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Netris",
+    "sitio": "https://www.netris.ai",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Netsparker",
+    "sitio": "https://www.netsparker.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "No Code No Problem",
+    "sitio": "https://www.nocodenoprob.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "NodeSource",
+    "sitio": "https://nodesource.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "NoRedInk",
+    "sitio": "https://noredink.com",
+    "region": "UTC-8 to UTC+1"
+  },
+  {
+    "nombre": "Nvidia",
+    "sitio": "https://www.nvidia.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "O'Reilly Media",
+    "sitio": "https://www.oreilly.com",
+    "region": "USA, UK, JPN, CHN"
+  },
+  {
+    "nombre": "O'Reilly Online Learning",
+    "sitio": "https://www.oreilly.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Ocient",
+    "sitio": "https://ocient.com",
+    "region": "USA, Europe, India"
+  },
+  {
+    "nombre": "Octopus Deploy",
+    "sitio": "https://octopus.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Okta",
+    "sitio": "https://www.okta.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Olark",
+    "sitio": "https://www.olark.com",
+    "region": "UTC-8 to UTC+1"
+  },
+  {
+    "nombre": "OmbuLabs",
+    "sitio": "https://www.ombulabs.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Onna",
+    "sitio": "https://onna.com",
+    "region": "USA, Europe"
+  },
+  {
+    "nombre": "OnTheGoSystems",
+    "sitio": "https://onthegosystems.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "OpenCraft",
+    "sitio": "https://opencraft.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "OpenZeppelin",
+    "sitio": "https://openzeppelin.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Optoro",
+    "sitio": "https://www.optoro.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Oracle",
+    "sitio": "https://www.oracle.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "OutsourcingDev",
+    "sitio": "https://www.outsourcingdev.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Over",
+    "sitio": "https://www.madewithover.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Paktor",
+    "sitio": "https://www.gopaktor.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Panther Labs",
+    "sitio": "https://runpanther.io",
+    "region": "USA, Greece"
+  },
+  {
+    "nombre": "Parabol",
+    "sitio": "https://www.parabol.co",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Park Assist",
+    "sitio": "https://tech.parkassist.com",
+    "region": "UTC-8 to UTC+2"
+  },
+  {
+    "nombre": "Parsely",
+    "sitio": "https://www.parse.ly",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Particular Software",
+    "sitio": "https://particular.net",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Pathable",
+    "sitio": "https://pathable.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Payfully",
+    "sitio": "https://www.payfully.co",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "PayU",
+    "sitio": "https://corporate.payu.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Percona",
+    "sitio": "https://www.percona.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Pex",
+    "sitio": "https://pex.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Plai",
+    "sitio": "https://plai.team",
+    "region": "Europe, North America"
+  },
+  {
+    "nombre": "Platform Builders",
+    "sitio": "https://platformbuilders.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Platform.sh",
+    "sitio": "https://platform.sh",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Pleo",
+    "sitio": "https://www.pleo.io",
+    "region": "East American / European / African timezones"
+  },
+  {
+    "nombre": "Plex",
+    "sitio": "https://plex.tv",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Polygon",
+    "sitio": "https://polygon.technology/careers/#all-roles",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "PowerSchool",
+    "sitio": "https://www.powerschool.com",
+    "region": "North America / India"
+  },
+  {
+    "nombre": "Pragma",
+    "sitio": "https://www.pragma.co",
+    "region": "Latin America"
+  },
+  {
+    "nombre": "Precision Nutrition",
+    "sitio": "https://www.precisionnutrition.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Prezi",
+    "sitio": "https://prezi.com/jobs",
+    "region": "Europe, North America"
+  },
+  {
+    "nombre": "Prezly",
+    "sitio": "https://www.prezly.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Primer",
+    "sitio": "https://primer.io/careers",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Prisma",
+    "sitio": "https://www.prisma.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Progress Engine",
+    "sitio": "https://www.progress-engine.com/en",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Prominent Edge",
+    "sitio": "https://prominentedge.com/careers",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Puppet",
+    "sitio": "https://puppet.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Quantify",
+    "sitio": "https://quantifyhq.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "QuestDB",
+    "sitio": "https://questdb.io",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Quora",
+    "sitio": "https://www.quora.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Rackspace",
+    "sitio": "https://rackspace.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Rainforest QA",
+    "sitio": "https://www.rainforestqa.com/jobs",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Rakuten Travel Xchange",
+    "sitio": "https://solutions.travel.rakuten.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Ramp",
+    "sitio": "https://www.ramp.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Reaction Commerce",
+    "sitio": "https://reactioncommerce.com/careers",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "RealtimeCRM",
+    "sitio": "https://realtimecrm.co.uk",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "RebelMouse",
+    "sitio": "https://www.rebelmouse.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Reboot Studio",
+    "sitio": "https://www.reboot.studio",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "ReCharge",
+    "sitio": "https://rechargepayments.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Red Hat",
+    "sitio": "https://www.redhat.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "RedMonk",
+    "sitio": "https://redmonk.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "reinteractive",
+    "sitio": "https://reinteractive.com/careers",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "RemoteBase",
+    "sitio": "https://remotebase.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "RenoFi",
+    "sitio": "https://renofi.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Replit",
+    "sitio": "https://replit.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Revolut",
+    "sitio": "https://www.revolut.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Rocket.Chat",
+    "sitio": "https://rocket.chat",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "rtCamp",
+    "sitio": "https://rtcamp.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Safeguard Global",
+    "sitio": "https://www.safeguardglobal.com",
+    "region": "Worldwide"
+  },
+  {
+    "nombre": "Salesforce",
+    "sitio": "https://www.salesforce.com",
+    "region": "Worldwide"
+  }
+]
